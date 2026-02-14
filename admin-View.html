@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Admin View - Data View</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 50%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h2>?? Data View(Admin Only)</h2>
+    <div>
+        <label for="password">Password:</label>
+        <input type="password" id="password">
+        <button onclick="viewData()">View</button>
+    </div>
+    <div>
+        <button onclick="clearData()" style="background-color: #f44336; color: white;">??? All Data Clear</button>
+    </div>
+    <div id="display"></div>
+
+    <script>
+        function viewData() {
+            let pwd = document.getElementById('password').value;
+            
+            // ?????? ??????? ????? (?? ????? ???? ????? ?????)
+            if (pwd === "123123") {
+                let userData = JSON.parse(localStorage.getItem('userData')) || [];
+                let displayDiv = document.getElementById('display');
+                
+                if (userData.length > 0) {
+                    // HTML Create Table
+                    let html = '<h3>All User Data</h3>';
+                    html += '<table>';
+                    html += '<tr><th>No</th><th>Email</th><th>Password</th></tr>';
+                    
+                    userData.forEach((item, index) => {
+                        html += `<tr>
+                            <td>${index + 1}</td>
+                            <td>${item.username}</td>
+                            <td>${item.age}</td>
+                        </tr>`;
+                    });
+                    
+                    html += '</table>';
+                    displayDiv.innerHTML = html;
+                } else {
+                    displayDiv.innerHTML = "?? I can't see any user data.";
+                }
+            } else {
+                alert("? Incorect Password.");
+            }
+        }
+        function clearData() {
+                               // ?????? ?????? dialog ????
+            if (confirm("You need All data Clear?")) {
+                localStorage.removeItem('userData'); // user Data key ?? remove ?????
+                document.getElementById('display').innerHTML = "??? All Data Clear"; // display ?? ???? ?????
+            }
+        }
+    </script>
+</body>
+</html>
